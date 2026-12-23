@@ -27,6 +27,7 @@ PAGES["dogfriendly"] = dict(
         ]),
     ],
     soon=["Vall d'Aran", "Asturias", "Andalucía", "Salamanca", "Portugal"],
+    wishlist=True,
 )
 
 PAGES["dogfriendly/euskadi"] = dict(
@@ -431,6 +432,39 @@ PAGES["dogfriendly/francia/sare"] = dict(
                 "Si vamos a la parte de «atrás», detrás de los restaurantes, el paisaje cambia por completo: el valle de Bortziriak, con los pueblos del norte de Navarra (Lesaka, Bera, Igantzi, Etxalar y Arantza).",
                 "La subida a pie empieza en el Col de Saint-Ignace, a 169 m, donde sale también el tren. Hay que cruzar las vías y seguir los indicadores que pongan «Sommet».",
                 "Antes, cuando no era tan turístico, se subía y bajaba siguiendo las vías del tren cremallera.",
+             ]),
+    ],
+)
+
+
+# ---------------- POR DESCUBRIR (aún no visitados) ----------------
+PAGES["dogfriendly/por-descubrir"] = dict(
+    kind="detail", title="Por descubrir", kicker="LA LISTA DE DESEOS DE LUR",
+    badge=("TODAVÍA NO HEMOS IDO", "Información recopilada de fuentes oficiales, sin probar por Lur"),
+    lead=[
+        "Aquí apuntamos los sitios que tenemos en la lista. No los hemos pisado todavía, así que no te contamos cómo nos fue: solo lo que dicen las fuentes oficiales y lo que conviene saber antes de ir.",
+        "Las normas para perros cambian de un año a otro y de un municipio a otro. Antes de ir, mira los carteles del lugar o la web del ayuntamiento.",
+    ],
+    entries=[
+        dict(title="Salburua", sub="Vitoria-Gasteiz · Araba", map="Parque de Salburua Vitoria-Gasteiz",
+             paras=[
+                "Salburua es un humedal protegido junto a Vitoria-Gasteiz, dentro del Anillo Verde que rodea la ciudad.",
+                "Turismo Euskadi propone un paseo circular de unos 4 km alrededor de la balsa de Arkaute, por camino asfaltado, que se hace en una hora más o menos.",
+                "Ojo con la correa: Salburua forma parte de la Red Natura 2000 y ahí el perro tiene que ir atado. La excepción es la zona canina de las campas de Salburua, una de las seis del Anillo Verde.",
+             ]),
+        dict(title="Playas de Getxo", sub="Arrigunaga y Ereaga · Bizkaia", map="Playa de Arrigunaga Getxo",
+             link=("Información oficial", "https://turismo.euskadi.eus/contenidos/informacion/euskadi_con_perros/es_def/info_practica-zonas.html"),
+             paras=[
+                "En Euskadi, la norma general es que los perros no pisan la playa del 1 de junio al 30 de septiembre, aunque hay excepciones. Getxo es una de ellas: Turismo Euskadi recoge que en sus playas el perro puede ir suelto, siempre bajo control, y en verano hay franjas de primera y última hora del día.",
+                "Además de Arrigunaga y Ereaga, la costa de Bizkaia tiene otras playas con normas para perros, como Bakio o Ogeia, en Ispaster.",
+                "Los horarios exactos cambian cada temporada: comprobadlos en los carteles de la playa antes de bajar.",
+             ]),
+        dict(title="Vía Verde del Plazaola", sub="Navarra y Gipuzkoa · 68 km", map="Vía Verde del Plazaola Lekunberri",
+             link=("Web de la vía verde", "https://plazaola.eus"),
+             paras=[
+                "Sigue el trazado del antiguo tren que unía Pamplona y Donostia entre 1914 y 1953. Hoy son 68 km acondicionados entre Sarasa (Navarra) y Andoain (Gipuzkoa), con túneles, viaductos y el valle del Leitzaran.",
+                "Al ser una antigua vía de tren, el desnivel es suave, así que se puede hacer un tramo corto con el perro sin palizas. El primer tramo que se acondicionó, en 2000, fue el de Lekunberri al túnel de Uitzi.",
+                "Es una vía compartida con muchas bicis: mejor llevar al perro atado y una linterna para los túneles largos.",
              ]),
     ],
 )

@@ -17,7 +17,7 @@ NAMES = {"dogfriendly": "Dogfriendly", "euskadi": "Euskadi", "gipuzkoa": "Gipuzk
          "oiartzun": "Oiartzun", "minas-de-arditurri": "Arditurri", "irun": "Irún", "navarra": "Navarra",
          "foz-de-lumbier": "Foz de Lumbier", "andorra": "Andorra", "juberri": "Juberri", "ordino": "Ordino",
          "mirador-solar": "Mirador Solar", "lacs-de-tristaina": "Tristaina", "la-massana": "La Massana",
-         "cami-ral": "Camí Ral", "francia": "Francia", "hendaya": "Hendaya", "sare": "Sare"}
+         "cami-ral": "Camí Ral", "por-descubrir": "Por descubrir", "francia": "Francia", "hendaya": "Hendaya", "sare": "Sare"}
 
 
 # Qué foto (site/img/<archivo>.jpg) usa cada hueco. Los huecos sin foto no se muestran.
@@ -171,7 +171,8 @@ def render_index(p, path):
   <p class="lead">Cada destino tiene sus sitios para visitar y dónde comer. Todo probado por Lur.</p></div>
   {photo(p["photo"], "Lur de excursión por la montaña", p["note"], "2")}
 </section>'''
-    pw = '<section class="wrap pw-strip"><p><strong>¿Buscas un sitio que no está aquí?</strong> Míralo en <a href="https://pawelcome.com">Pawelcome</a>, nuestro mapa de lugares donde dejan entrar con perro.</p></section>'
+    wl = '<section class="wrap pw-strip"><p><strong>Lista de deseos de Lur:</strong> sitios que aún no hemos visitado pero que tenemos apuntados. <a href="/dogfriendly/por-descubrir/">Ver los sitios por descubrir →</a></p></section>' if p.get("wishlist") else ""
+    pw = wl + '<section class="wrap pw-strip"><p><strong>¿Buscas un sitio que no está aquí?</strong> Míralo en <a href="https://pawelcome.com">Pawelcome</a>, nuestro mapa de lugares donde dejan entrar con perro.</p></section>'
     return head + groups + pw + soon(p.get("soon"))
 
 
@@ -214,7 +215,7 @@ def render_detail(p, path):
         if en.get("link"):
             acts += f'<a class="btn" href="{en["link"][1]}">{e(en["link"][0])}</a>'
         acts += maplink(en.get("map"))
-        media = photo(en["photo"], f'{en["title"]} con Lur', en.get("note"), "-1.5" if i % 2 else "1.5")
+        media = photo(en.get("photo", ""), f'{en["title"]} con Lur', en.get("note"), "-1.5" if i % 2 else "1.5")
         if en.get("video"):
             media += f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{en["video"]}" title="Vídeo: {e(en["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
         body += f'''<article class="wrap entry {side}">
