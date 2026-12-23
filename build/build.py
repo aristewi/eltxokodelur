@@ -20,14 +20,29 @@ NAMES = {"dogfriendly": "Dogfriendly", "euskadi": "Euskadi", "gipuzkoa": "Gipuzk
          "cami-ral": "Camí Ral", "francia": "Francia", "hendaya": "Hendaya", "sare": "Sare"}
 
 
+# Qué foto (site/img/<archivo>.jpg) usa cada hueco. Los huecos sin foto no se muestran.
+ALIAS = {
+    "portada": "bahia", "puntos-de-interes": "mirador", "otros": "retrato", "lur-retrato": "retrato",
+    "dogfriendly": "mirador", "euskadi": "vacas", "andorra": "mirador", "gipuzkoa": "txingudi",
+    "euskadi-gipuzkoa": "txingudi", "gipuzkoa-donostia-san-sebastian": "concha", "donostia": "concha",
+    "donostia-san-sebastian-playas": "ondarreta", "donostia-concha": "concha", "donostia-ondarreta": "ondarreta",
+    "gipuzkoa-hondarribia": "txingudi", "hondarribia": "txingudi", "hondarribia-rutas": "txingudi",
+    "hondarribia-txingudi": "txingudi", "gipuzkoa-oiartzun": "tunel", "oiartzun": "tunel",
+    "oiartzun-minas-de-arditurri": "mina", "arditurri-via": "tunel", "arditurri-minas": "mina",
+    "andorra-ordino": "mirador", "ordino": "mirador", "ordino-mirador-solar": "mirador", "mirador-plataforma": "mirador",
+}
+
+
 def photo(key, alt, note=None, tilt="-1.5", cls="polaroid"):
-    """Foto tipo polaroid. Si la foto aún no existe, deja un hueco rayado con el mismo tamaño."""
+    """Foto tipo polaroid. Si el hueco no tiene foto, no se muestra nada."""
+    key = ALIAS.get(key, key)
     found = None
     for ext in ("jpg", "jpeg", "png", "webp"):
         if os.path.exists(os.path.join(IMG, f"{key}.{ext}")):
             found = f"/img/{key}.{ext}"; break
-    inner = (f'<img src="{found}" alt="{e(alt)}" loading="lazy" decoding="async">' if found
-             else f'<div class="ph" role="img" aria-label="{e(alt)}"><span>{e(alt)}</span></div>')
+    if not found:
+        return ""
+    inner = f'<img src="{found}" alt="{e(alt)}" loading="lazy" decoding="async">'
     cap = f'<figcaption>{e(note)}</figcaption>' if note else ""
     return f'<figure class="{cls}" style="--tilt:{tilt}deg">{inner}{cap}</figure>'
 
@@ -79,7 +94,7 @@ def layout(title, body, current="", path="/", desc=None):
       </div>
       <div class="foot-links">
         <nav aria-label="Pie"><a href="/dogfriendly/">Dogfriendly</a><a href="/otros/">'Otros'</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></nav>
-        <nav aria-label="Más"><a href="/sobre-nosotros/">Sobre nosotros</a><a href="{FORM_CONTACTO}">Contacto</a><a href="{INSTAGRAM}">Instagram</a></nav>
+        <nav aria-label="Más"><a href="/sobre-nosotros/">Sobre nosotros</a><a href="https://pawelcome.com">Pawelcome</a><a href="{FORM_CONTACTO}">Contacto</a><a href="{INSTAGRAM}">Instagram</a></nav>
       </div>
     </div>
     <div class="foot-bottom mono"><span>© 2024–2026 @LURTHEBLUEMERLE · CC BY-NC-ND 4.0</span><span>HECHO CON PELOS EN EL TECLADO</span></div>
@@ -117,7 +132,7 @@ def page_head(p, path):
 def card_list(children):
     rows = []
     for i, (name, desc, href) in enumerate(children, 1):
-        key = href.split("/")[-1]
+        key = "-".join(href.split("/")[-2:])
         rows.append(f'''<a class="row" href="/{href}/">
   <span class="num mono">{i:02d}</span>
   <div class="row-text"><h3>{e(name)}</h3><p>{e(desc)}</p></div>
@@ -137,7 +152,7 @@ def render_index(p, path):
     groups = ""
     for gname, items in p["groups"]:
         cards = "".join(f'''<a class="dest" href="/{href}/">
-  {photo(href.split("/")[-1], f"Lur en {name}", tilt="0", cls="dest-photo")}
+  {photo(href.split("/")[-1], f"Lur en {name}", tilt="0", cls="dest-photo") or '<div class="dest-band"></div>'}
   <div><h3>{e(name)}</h3><p>{e(places)}</p><span class="mono more">VER SITIOS →</span></div>
 </a>''' for name, places, href in items)
         groups += f'<section class="wrap group"><h2 class="mono label">{gname}</h2><div class="dests">{cards}</div></section>'
@@ -146,7 +161,8 @@ def render_index(p, path):
   <p class="lead">Cada destino tiene sus sitios para visitar y dónde comer. Todo probado por Lur.</p></div>
   {photo(p["photo"], "Lur de excursión por la montaña", p["note"], "2")}
 </section>'''
-    return head + groups + soon(p.get("soon"))
+    pw = '<section class="wrap pw-strip"><p><strong>¿Buscas un sitio que no está aquí?</strong> Míralo en <a href="https://pawelcome.com">Pawelcome</a>, nuestro mapa de lugares donde dejan entrar con perro.</p></section>'
+    return head + groups + pw + soon(p.get("soon"))
 
 
 def render_hub(p, path):
@@ -206,7 +222,7 @@ def home():
               ("ANDORRA", "dogfriendly/andorra"), ("FRANCIA", "dogfriendly/francia")]
     st = "".join(f'<a class="stamp" style="--tilt:{t}deg" href="/{h}/">{n}</a>' for (n, h), t in zip(stamps, [-4, 3, -2, 5]))
     return f'''<section class="hero">
-  {photo("portada", "Lur, border collie blue merle, con las patas en el agua mirando al horizonte", cls="hero-img", tilt="0")}
+  {photo("portada", "Lur, border collie blue merle, mirando la bahía de Txingudi", cls="hero-img", tilt="0").replace('loading="lazy"', 'fetchpriority="high"')}
   <p class="hand hero-note">este soy yo ↓</p>
 </section>
 <div class="wrap hero-card-wrap"><div class="hero-card">
@@ -228,6 +244,16 @@ def home():
   <div class="passport-head"><h2>Mi pasaporte</h2><a class="mono" href="/dogfriendly/">VER TODOS LOS DESTINOS →</a></div>
   <div class="stamps">{st}<span class="hand soon-note">y pronto… Vall d'Aran, Asturias, Andalucía y Salamanca</span></div>
 </div></section>
+
+<section class="wrap pawelcome">
+  <div class="pw-card">
+    <p class="mono kicker">HECHO POR NOSOTROS</p>
+    <h2>Pawelcome</h2>
+    <p class="hand sub">¿dejan entrar con perro?</p>
+    <p>Hemos creado un mapa gratuito, hecho entre toda la comunidad, para saber antes de ir en qué bares, restaurantes, hoteles, tiendas, playas y parques puedes entrar con tu perro. También tiene avisos de peligros para perros, veterinarios de urgencia y parques caninos.</p>
+    <div class="actions"><a class="btn" href="https://pawelcome.com">Abrir el mapa</a><span class="hand">y si conoces un sitio, ¡añádelo!</span></div>
+  </div>
+</section>
 
 <section class="wrap duo">
   <a href="/dogfriendly/">{photo("puntos-de-interes", "Lur en la montaña con su arnés rojo", "Puntos de interés", "-2.5")}</a>
