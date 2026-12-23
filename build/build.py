@@ -232,7 +232,8 @@ def home():
               ("ANDORRA", "dogfriendly/andorra"), ("FRANCIA", "dogfriendly/francia")]
     st = "".join(f'<a class="stamp" style="--tilt:{t}deg" href="/{h}/">{n}</a>' for (n, h), t in zip(stamps, [-4, 3, -2, 5]))
     return f'''<section class="hero">
-  {photo("portada", "Lur, border collie blue merle, con las patas en el agua mirando al horizonte", cls="hero-img", tilt="0").replace('loading="lazy"', 'fetchpriority="high"')}
+  <img class="hero-bg" src="/img/portada-agua.jpg" alt="" aria-hidden="true">
+  <div class="hero-inner">{photo("portada", "Lur, border collie blue merle, con las patas en el agua mirando al horizonte", cls="hero-img", tilt="0").replace('loading="lazy"', 'fetchpriority="high"')}</div>
   <p class="hand hero-note">este soy yo ↓</p>
 </section>
 <div class="wrap hero-card-wrap"><div class="hero-card">
