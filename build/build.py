@@ -6,7 +6,7 @@ from content import PAGES, FORM_AMIDOGS, FORM_EMPRESA, FORM_CONTACTO, INSTAGRAM,
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
 IMG = os.path.join(OUT, "img")
-DOMAIN = "https://eltxokodelur.com"
+DOMAIN = "https://www.eltxokodelur.com"
 e = html.escape
 
 NAV = [("inicio", "/", "Inicio"), ("dog", "/dogfriendly/", "Dogfriendly"), ("otros", "/otros/", "'Otros'"),
