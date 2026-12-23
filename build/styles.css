@@ -247,4 +247,9 @@ blockquote{margin:28px 0 0;font-size:clamp(30px,4vw,38px);line-height:1.15;trans
 .pw-card .actions .hand{font-size:24px}
 .pw-strip{padding-bottom:40px}
 .pw-strip p{background:#fff;border:2px dashed var(--line);padding:16px 20px;margin:0;color:var(--muted)}
-.hero .hero-img img{object-position:20% 48%}
+
+.hero{background:linear-gradient(90deg,#13293A 0%,#1d3b52 100%)}
+.hero-img{left:auto!important;right:0;width:min(640px,100%)}
+.hero-img img{object-position:40% 40%}
+.hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#13293A 0%,rgba(19,41,58,0) 35%);z-index:1}
+@media (max-width:700px){.hero-img::before{display:none}}

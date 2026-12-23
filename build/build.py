@@ -22,7 +22,7 @@ NAMES = {"dogfriendly": "Dogfriendly", "euskadi": "Euskadi", "gipuzkoa": "Gipuzk
 
 # Qué foto (site/img/<archivo>.jpg) usa cada hueco. Los huecos sin foto no se muestran.
 ALIAS = {
-    "portada": "bahia", "puntos-de-interes": "mirador", "otros": "retrato", "lur-retrato": "retrato",
+    "portada": "portada-agua", "puntos-de-interes": "mirador", "otros": "retrato", "lur-retrato": "retrato",
     "dogfriendly": "mirador", "euskadi": "vacas", "andorra": "arroyo", "gipuzkoa": "txingudi",
     "euskadi-gipuzkoa": "txingudi", "gipuzkoa-donostia-san-sebastian": "concha", "donostia": "concha",
     "donostia-san-sebastian-playas": "ondarreta", "donostia-concha": "concha", "donostia-ondarreta": "ondarreta",
@@ -232,7 +232,7 @@ def home():
               ("ANDORRA", "dogfriendly/andorra"), ("FRANCIA", "dogfriendly/francia")]
     st = "".join(f'<a class="stamp" style="--tilt:{t}deg" href="/{h}/">{n}</a>' for (n, h), t in zip(stamps, [-4, 3, -2, 5]))
     return f'''<section class="hero">
-  {photo("portada", "Lur, border collie blue merle, mirando la bahía de Txingudi", cls="hero-img", tilt="0").replace('loading="lazy"', 'fetchpriority="high"')}
+  {photo("portada", "Lur, border collie blue merle, con las patas en el agua mirando al horizonte", cls="hero-img", tilt="0").replace('loading="lazy"', 'fetchpriority="high"')}
   <p class="hand hero-note">este soy yo ↓</p>
 </section>
 <div class="wrap hero-card-wrap"><div class="hero-card">
