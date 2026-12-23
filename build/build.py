@@ -23,13 +23,15 @@ NAMES = {"dogfriendly": "Dogfriendly", "euskadi": "Euskadi", "gipuzkoa": "Gipuzk
 # Qué foto (site/img/<archivo>.jpg) usa cada hueco. Los huecos sin foto no se muestran.
 ALIAS = {
     "portada": "bahia", "puntos-de-interes": "mirador", "otros": "retrato", "lur-retrato": "retrato",
-    "dogfriendly": "mirador", "euskadi": "vacas", "andorra": "mirador", "gipuzkoa": "txingudi",
+    "dogfriendly": "mirador", "euskadi": "vacas", "andorra": "arroyo", "gipuzkoa": "txingudi",
     "euskadi-gipuzkoa": "txingudi", "gipuzkoa-donostia-san-sebastian": "concha", "donostia": "concha",
     "donostia-san-sebastian-playas": "ondarreta", "donostia-concha": "concha", "donostia-ondarreta": "ondarreta",
     "gipuzkoa-hondarribia": "txingudi", "hondarribia": "txingudi", "hondarribia-rutas": "txingudi",
     "hondarribia-txingudi": "txingudi", "gipuzkoa-oiartzun": "tunel", "oiartzun": "tunel",
     "oiartzun-minas-de-arditurri": "mina", "arditurri-via": "tunel", "arditurri-minas": "mina",
     "andorra-ordino": "mirador", "ordino": "mirador", "ordino-mirador-solar": "mirador", "mirador-plataforma": "mirador",
+    "ordino-la-coma": "la-coma", "tristaina": "tristaina", "ordino-lacs-de-tristaina": "tristaina",
+    "tristaina-creussans": "arroyo", "lur-cachorro": "cachorro", "dogfriendly-andorra": "arroyo",
 }
 
 

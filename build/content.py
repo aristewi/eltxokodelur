@@ -32,8 +32,8 @@ PAGES["dogfriendly"] = dict(
 PAGES["dogfriendly/euskadi"] = dict(
     kind="hub", title="Euskadi", photo="euskadi",
     intro=[
-        "Euskadi se encuentra en el norte de España y al sur de Francia. Está compuesto por tres territorios históricos: Araba, Bizkaia y Gipuzkoa. En este último es donde yo vivo.",
-        "Los requisitos para viajar a Euskadi no son estrictos: como para ir a cualquier otra comunidad, el perro deberá estar vacunado de la rabia y con la cartilla o el pasaporte al día.",
+        "Euskadi está en el norte de la península, pegada a Francia, y la forman tres territorios: Araba, Bizkaia y Gipuzkoa. Yo vivo en Gipuzkoa.",
+        "Para venir con perro no hace falta nada especial: lo mismo que para cualquier otra comunidad, la vacuna de la rabia y la cartilla o el pasaporte al día.",
     ],
     children=[("Gipuzkoa", "Donostia · Hondarribia · Oiartzun · Irún", "dogfriendly/euskadi/gipuzkoa")],
     soon=["Araba", "Bizkaia"],
@@ -54,8 +54,8 @@ PAGES["dogfriendly/euskadi/gipuzkoa"] = dict(
 PAGES["dogfriendly/euskadi/gipuzkoa/donostia-san-sebastian"] = dict(
     kind="hub", title="Donostia", subtitle="San Sebastián", kicker="GIPUZKOA", photo="donostia",
     intro=[
-        "Donostia-San Sebastián es una ciudad costera que hace funciones de capital de la provincia de Gipuzkoa. Esta maravillosa ciudad está a escasos 20 km de la frontera con Francia.",
-        "Las actividades en la ciudad son variadas, pero las más conocidas por los turistas son el monte Igueldo, la bahía de la Concha, el Peine del Viento, el Palacio de Miramar, los pintxos de la parte vieja… Aparte de estos sitios tan turísticos, vamos a haceros llegar una Donostia especial y diferente, fuera del canon turístico.",
+        "Donostia-San Sebastián es la capital de Gipuzkoa, una ciudad de costa a apenas 20 km de Francia.",
+        "Lo que sale en todas las guías ya lo conocéis: el monte Igeldo, la Concha, el Peine del Viento, el Palacio de Miramar y los pintxos de la parte vieja. Aquí os contamos otra Donostia: la que se disfruta con perro.",
         "¿A qué esperas a conocerla con nosotros?",
     ],
     children=[
@@ -115,11 +115,11 @@ PAGES["dogfriendly/euskadi/gipuzkoa/donostia-san-sebastian/playas"] = dict(
 PAGES["dogfriendly/euskadi/gipuzkoa/hondarribia"] = dict(
     kind="hub", title="Hondarribia", kicker="GIPUZKOA", photo="hondarribia",
     intro=[
-        "Hondarribia está a unos 25 km del centro de San Sebastián. Su parte vieja de estilo medieval da ese toque a esta bella ciudad y, junto con su gastronomía, la convierte en un lugar atractivo para el turista.",
-        "Aunque digan que es el de San Sebastián, el aeropuerto está en Hondarribia, así que más fácil de llegar no se puede.",
-        "Está en la bahía de Txingudi, que abarca Irun, Hendaya (Francia) y Hondarribia. Aquí también empieza (o termina) el Pirineo: el monte Jaizkibel protege la ciudad.",
-        "Las zonas más conocidas son el barrio de la Marina y la parte vieja. Es un pueblo pesquero en el que se puede ver a mujeres cosiendo redes, donde se come muy, muy bien y, sobre todo, donde se puede pasear y gozar de la playa cuando nos dejan.",
-        "Es la ciudad donde vivo actualmente, así que vamos a explorar cada esquina, cada txoko donde nos dejen estar.",
+        "Hondarribia está a unos 25 km de Donostia. Su casco medieval y su cocina la han convertido en una de las visitas imprescindibles de la costa.",
+        "Y llegar es fácil: el aeropuerto que todos llaman «de San Sebastián» está en realidad aquí.",
+        "Mira a la bahía de Txingudi, que comparte con Irun y Hendaya, y la protege el monte Jaizkibel, donde empieza (o termina) el Pirineo.",
+        "Sus dos barrios más conocidos son la Marina y la parte vieja. Es un pueblo pesquero donde todavía se ve a las rederas cosiendo redes, se come de maravilla y se pasea a gusto, con playa cuando nos dejan.",
+        "Es donde vivo ahora, así que iremos contando cada txoko en el que nos dejen estar.",
     ],
     children=[
         ("Playas", "Los Frailes · Kai Zaharra · Playa de Hondarribia", "dogfriendly/euskadi/gipuzkoa/hondarribia/playas"),
@@ -231,9 +231,9 @@ PAGES["dogfriendly/euskadi/gipuzkoa/irun/restauracion"] = dict(
 PAGES["dogfriendly/navarra"] = dict(
     kind="hub", title="Navarra", photo="navarra",
     intro=[
-        "La Comunidad Foral de Navarra está en el norte y hace frontera con Gipuzkoa, Araba y el País Vasco francés, entre otros.",
-        "Su capital, como todos sabemos, es Pamplona (Iruña), donde cada 7 de julio se celebra el día grande, San Fermín. La fiesta dura aproximadamente una semana desde que se lanza el chupinazo en la plaza consistorial. Cada día, los toros de las diferentes ganaderías corren por las calles de Pamplona hasta la plaza de toros.",
-        "Por si hubiera algún despistado: para entrar en la Comunidad Foral, el perro debe estar vacunado de la rabia, llevar microchip y tener la cartilla en vigor y actualizada.",
+        "Navarra linda con Gipuzkoa, Araba y el País Vasco francés, entre otros territorios.",
+        "Su capital es Pamplona-Iruña, famosa en todo el mundo por los Sanfermines, que arrancan cada 6 de julio con el chupinazo.",
+        "Para entrar con perro, lo de siempre: microchip, vacuna de la rabia y la cartilla al día.",
     ],
     children=[("Foz de Lumbier", "Ruta fácil para toda la familia", "dogfriendly/navarra/foz-de-lumbier")],
     map="Navarra",
@@ -249,7 +249,7 @@ PAGES["dogfriendly/navarra/foz-de-lumbier"] = dict(
                 "Es muy fácil y apta para todas las edades: el camino es ancho y llano.",
                 "Después de dejar el coche en el aparcamiento, solo hay que seguir los carteles y enseguida empiezan las panorámicas y las gargantas que nos acompañarán por el camino.",
                 "Al dejar el mirador encontraremos dos túneles de roca, que eran de la antigua línea de ferrocarril. Importante: llevad linterna para no chocaros, porque dentro no hay luz.",
-                "El aparcamiento cuesta 3 € por vehículo. Fuera de horario es gratis, y también fuera de temporada (de mediados de diciembre a Semana Santa).",
+                "Cuando fuimos, el aparcamiento costaba 3 € por coche, y era gratis fuera de horario y fuera de temporada (de mediados de diciembre a Semana Santa).",
              ]),
     ],
 )
@@ -257,7 +257,7 @@ PAGES["dogfriendly/navarra/foz-de-lumbier"] = dict(
 PAGES["dogfriendly/andorra"] = dict(
     kind="hub", title="Andorra", subtitle="Principat d'Andorra", photo="andorra",
     intro=[
-        "El Principado de Andorra está entre Francia y España, y se puede entrar desde ambos países. La entrada es libre (agosto de 2021): no hace falta pasaporte ni visado, aunque sí hay que pasar una aduana.",
+        "Andorra está entre Francia y España y se puede entrar desde los dos países. Cuando fuimos, en agosto de 2021, no hacía falta pasaporte ni visado, aunque sí hay que pasar la aduana. Comprobad los requisitos antes de viajar.",
         "Para ir con perro hay que llevar esta documentación:",
     ],
     bullets=[
@@ -266,7 +266,7 @@ PAGES["dogfriendly/andorra"] = dict(
         "Si lleva algún antiparasitario, como el Seresto, debe constar en el pasaporte y estar sellado por tu veterinario.",
     ],
     extra=[("Tiendas y centros comerciales",
-            "Andorra es un país muy dogfriendly en el sector privado: el perro es admitido en todos los establecimientos excepto en la cadena Olympia, en los supermercados y en muy pocas cafeterías (donde solo puede estar en la terraza).")],
+            "En las tiendas, Andorra es de lo más dogfriendly que conocemos: cuando fuimos, el perro podía entrar en casi todas, salvo en la cadena Olympia, los supermercados y unas pocas cafeterías, que solo lo admitían en la terraza.")],
     children=[
         ("Juberri", "Jardines de Juberri", "dogfriendly/andorra/juberri"),
         ("Ordino", "Mirador Solar · Lacs de Tristaina · La Coma", "dogfriendly/andorra/ordino"),
@@ -317,7 +317,7 @@ PAGES["dogfriendly/andorra/ordino/mirador-solar"] = dict(
     entries=[
         dict(title="Cómo subir", photo="mirador-subida", map="Mirador Solar de Tristaina",
              paras=[
-                "Hay dos formas de subir. Andando: rodeando primero los lagos de Tristaina o subiendo en telecabina y, una vez en La Coma, por el tramo más amable. O en telecabina y después en telesilla, que en verano de 2021 costaba 14 € por persona.",
+                "Hay dos formas de subir. Andando, bien rodeando antes los lagos de Tristaina, bien subiendo en telecabina hasta La Coma y siguiendo a pie por el tramo más amable. O sin esfuerzo: telecabina y después telesilla, que en el verano de 2021 costaba 14 € por persona.",
                 "Una vez arriba, antes del mirador hay una recta con dos mapas que indican los picos de alrededor y un poste que marca la frontera entre Francia y Andorra.",
              ]),
         dict(title="El mirador", photo="mirador-plataforma", video="_HttRPZb4MM",
@@ -362,7 +362,7 @@ PAGES["dogfriendly/andorra/la-massana/cami-ral"] = dict(
     entries=[
         dict(title="El camino", sub="Siguiendo el río Valira del Nord", photo="cami-ral", map="Camí Ral La Massana",
              paras=[
-                "Esta ruta de senderismo es bastante sencilla y sigue el río Valira.",
+                "Es una ruta de senderismo sencilla que sigue el río Valira del Nord.",
                 "El camino está perfectamente marcado y pasa por puentes de piedra o de madera en perfecto estado. También disfrutaremos del bosque, de torrentes y de las aguas bravas del río.",
                 "Más o menos a mitad de camino encontraremos la ermita y la fuente de San Antonio.",
              ]),
@@ -412,7 +412,7 @@ PAGES["dogfriendly/francia/sare"] = dict(
     lead=[
         "Sare es una comuna francesa fronteriza con el pueblo navarro de Bera.",
         "Forma parte de la asociación «Les plus beaux villages de France» y alberga uno de los patrimonios de mayor interés de la zona: el monte Larhun.",
-        "Lo más recomendable es llegar desde Bera: hay que cruzar el pueblo navarro y coger dirección Sara/Zugarramurdi. Pasado el puerto llegaremos a la localidad francesa. Son una media hora en coche.",
+        "Nosotros llegamos desde Bera: se cruza el pueblo y se sigue dirección Sara/Zugarramurdi. Pasado el puerto ya estás en Sare. Es una media hora en coche.",
     ],
     entries=[
         dict(title="Le Train de la Rhune", sub="Tren cremallera desde 1924", photo="sare-tren",
@@ -421,7 +421,7 @@ PAGES["dogfriendly/francia/sare"] = dict(
                 "El tren de Larhun sale del Col de Saint-Ignace, a las faldas del monte Larhun, en la frontera con Senpere y Navarra.",
                 "Este tren cremallera de colección se fundó en 1924. En 35 minutos sube hasta 905 m de altitud; la bajada dura lo mismo.",
                 "En parte del trayecto se ven los pueblos costeros de alrededor, como Hondarribia, Hendaya, San Juan de Luz o Biarritz.",
-                "Cuando lo visitamos funcionaba del 19 de mayo al 17 de octubre, con parada a mediodía. Los precios varían según la edad. Por perro se pagaban 5 €, sin excepciones de raza ni tamaño. Consultad fechas y precios actuales en su web.",
+                "Cuando fuimos funcionaba de mayo a octubre, con parada a mediodía, y el perro pagaba 5 €, fuera de la raza o el tamaño que fuera. Las fechas y los precios cambian cada año: consultadlos en su web.",
              ]),
         dict(title="Larhun", sub="905 m · primera cumbre del Pirineo por el oeste", photo="sare-larhun", map="La Rhune",
              paras=[
