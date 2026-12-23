@@ -31,7 +31,15 @@ ALIAS = {
     "oiartzun-minas-de-arditurri": "mina", "arditurri-via": "tunel", "arditurri-minas": "mina",
     "andorra-ordino": "mirador", "ordino": "mirador", "ordino-mirador-solar": "mirador", "mirador-plataforma": "mirador",
     "ordino-la-coma": "la-coma", "tristaina": "tristaina", "ordino-lacs-de-tristaina": "tristaina",
-    "tristaina-creussans": "arroyo", "lur-cachorro": "cachorro", "dogfriendly-andorra": "arroyo",
+    "tristaina-creussans": "arroyo",
+    "navarra": "lumbier2", "dogfriendly-navarra": "lumbier2", "navarra-foz-de-lumbier": "lumbier2", "lumbier": "lumbier",
+    "irun": "jabugo", "gipuzkoa-irun": "jabugo", "irun-restauracion": "jabugo", "irun-don-jabugo": "jabugo",
+    "francia": "hendaya", "francia-hendaya": "hendaya", "francia-sare": "sare-pueblo", "hendaya-txingudi": "hendaya",
+    "sare-larhun": "sare-larhun", "donostia-san-sebastian-restauracion": "mejillonera", "donostia-baluarte": "retrato",
+    "donostia-mejillonera": "mejillonera", "hondarribia-playas": "playa-h", "hondarribia-kai-zaharra": "kai",
+    "hondarribia-playa": "playa-h", "andorra-juberri": "juberri", "juberri": "juberri", "la-massana": "cami-ral",
+    "andorra-la-massana": "cami-ral", "la-massana-cami-ral": "cami-ral", "cami-ral": "cami-ral",
+    "tatuaje": "tatuaje", "los-tres": "los-tres", "lur-cachorro": "cachorro", "dogfriendly-andorra": "arroyo",
 }
 
 
