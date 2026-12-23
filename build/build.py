@@ -74,7 +74,7 @@ def layout(title, body, current="", path="/", desc=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOMAIN}{path}">
-<meta property="og:image" content="{DOMAIN}/img/portada.jpg">
+<meta property="og:image" content="{DOMAIN}/img/{ALIAS['portada']}.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +100,7 @@ def layout(title, body, current="", path="/", desc=None):
     <div class="foot-top">
       <div class="foot-text">
         <p class="hand big">¡Nos vemos en el próximo txoko!</p>
-        <p>Una pareja de Gipuzkoa y su border collie contando dónde se puede ir con perro. Solo lugares petfriendly, todos visitados por Lur.</p>
+        <p>Una pareja de Gipuzkoa y su border collie contando dónde se puede ir con perro. Solo lugares petfriendly; los que Lur aún no ha visitado van marcados.</p>
       </div>
       <div class="foot-links">
         <nav aria-label="Pie"><a href="/dogfriendly/">Dogfriendly</a><a href="/otros/">'Otros'</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></nav>
@@ -213,7 +213,7 @@ def render_detail(p, path):
         after = paras(en.get("after", []))
         acts = ""
         if en.get("link"):
-            acts += f'<a class="btn" href="{en["link"][1]}">{e(en["link"][0])}</a>'
+            acts += f'<a class="btn" href="{e(en["link"][1])}">{e(en["link"][0])}</a>'
         acts += maplink(en.get("map"))
         media = photo(en.get("photo", ""), f'{en["title"]} con Lur', en.get("note"), "-1.5" if i % 2 else "1.5")
         if en.get("video"):
@@ -477,11 +477,14 @@ def translate_site():
                         elif v.startswith(DOMAIN + "/") and not v.startswith(DOMAIN + "/img/"):
                             a[attr] = DOMAIN + f"/{code}" + v[len(DOMAIN):]
             head = soup.head
+            for old in head.find_all("link", rel="alternate", hreflang=True):
+                old.decompose()
             for c2, _, _ in LANGS:
                 l = soup.new_tag("link", rel="alternate", hreflang=c2, href=DOMAIN + ("" if c2 == "es" else f"/{c2}") + path)
                 head.append(l)
             nav = soup.find("nav", class_="langs")
             if nav:
+                nav.clear()
                 nav["aria-label"] = {"es": "Idioma", "eu": "Hizkuntza", "fr": "Langue", "en": "Language"}[code]
                 for c2, s2, n2 in LANGS:
                     a = soup.new_tag("a", href=("" if c2 == "es" else f"/{c2}") + path, hreflang=c2, lang=c2, title=n2)
