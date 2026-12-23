@@ -84,7 +84,7 @@ def layout(title, body, current="", path="/", desc=None):
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header">
-  <div class="topbar"><div class="wrap"><span>GUÍA DOGFRIENDLY ESCRITA A CUATRO PATAS</span><a href="{INSTAGRAM}">@lurthebluemerle</a></div></div>
+  <div class="topbar"><div class="wrap"><span>GUÍA DOGFRIENDLY ESCRITA A CUATRO PATAS</span><span class="tb-right"><nav class="langs" aria-label="Idioma"></nav><a href="{INSTAGRAM}">@lurthebluemerle</a></span></div></div>
   <div class="wrap bar">
     <a class="brand" href="/"><span class="brand-name">El Txoko de Lur</span><span class="brand-hand">y sus aitatxos</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú"><span></span><span></span><span></span></button>
@@ -422,10 +422,82 @@ def main():
     urls = ["/", "/otros/", "/preguntas-frecuentes/", "/sobre-nosotros/"] + [f"/{p}/" for p in PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+        "".join(f"  <url><loc>{DOMAIN}{p}{u}</loc></url>\n" for p in ("", "/eu", "/fr", "/en") for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     print(len(urls), "páginas")
 
 
+LANGS = [("es", "ES", "Castellano"), ("eu", "EU", "Euskara"), ("fr", "FR", "Français"), ("en", "EN", "English")]
+
+
+def translate_site():
+    """Crea /eu/, /fr/ y /en/ a partir de las páginas en castellano y añade el selector de idioma."""
+    import json, glob, re
+    from bs4 import BeautifulSoup, Comment
+    src = json.load(open(os.path.join(HERE, "strings_es.json")))
+    maps = {"es": {}}
+    for code, _, _ in LANGS[1:]:
+        tr = json.load(open(os.path.join(HERE, "i18n", f"{code}.json")))
+        maps[code] = {src[int(k)]: v for k, v in tr.items()}
+    files = [f for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)
+             if os.path.relpath(f, OUT).split(os.sep)[0] not in ("eu", "fr", "en")]
+    static = ("/img/", "/styles.css", "/favicon.svg")
+    missing = set()
+    for f in files:
+        rel = os.path.relpath(f, OUT).replace(os.sep, "/")
+        path = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+        html_es = open(f).read()
+        for code, short, name in LANGS:
+            m = maps[code]
+            soup = BeautifulSoup(html_es, "html.parser")
+            soup.html["lang"] = code
+            if code != "es":
+                for t in soup.find_all(string=True):
+                    if isinstance(t, Comment) or t.parent.name in ("script", "style"):
+                        continue
+                    s = t.strip()
+                    if not s:
+                        continue
+                    if s in m:
+                        t.replace_with(t.replace(s, m[s]))
+                    elif re.search("[a-záéíóúñ]{4}", s) and s not in ("@lurthebluemerle",):
+                        missing.add((code, s))
+                for tag in soup.find_all(True):
+                    for a in ("alt", "aria-label", "title", "content"):
+                        v = tag.get(a)
+                        if v and v.strip() in m:
+                            tag[a] = m[v.strip()]
+                for a in soup.find_all(["a", "link", "meta"]):
+                    for attr in ("href", "content"):
+                        v = a.get(attr)
+                        if not v:
+                            continue
+                        if attr == "href" and v.startswith("/") and not v.startswith(static) and not v.startswith("//"):
+                            a[attr] = f"/{code}{v}"
+                        elif v.startswith(DOMAIN + "/") and not v.startswith(DOMAIN + "/img/"):
+                            a[attr] = DOMAIN + f"/{code}" + v[len(DOMAIN):]
+            head = soup.head
+            for c2, _, _ in LANGS:
+                l = soup.new_tag("link", rel="alternate", hreflang=c2, href=DOMAIN + ("" if c2 == "es" else f"/{c2}") + path)
+                head.append(l)
+            nav = soup.find("nav", class_="langs")
+            if nav:
+                nav["aria-label"] = {"es": "Idioma", "eu": "Hizkuntza", "fr": "Langue", "en": "Language"}[code]
+                for c2, s2, n2 in LANGS:
+                    a = soup.new_tag("a", href=("" if c2 == "es" else f"/{c2}") + path, hreflang=c2, lang=c2, title=n2)
+                    a.string = s2
+                    if c2 == code:
+                        a["aria-current"] = "true"
+                    nav.append(a)
+            dest = f if code == "es" else os.path.join(OUT, code, rel)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            open(dest, "w").write(str(soup))
+    if missing:
+        print("Sin traducir:", len(missing))
+        for x in sorted(missing)[:40]:
+            print("  ", x)
+
+
 if __name__ == "__main__":
     main()
+    translate_site()

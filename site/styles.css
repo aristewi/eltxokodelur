@@ -258,3 +258,7 @@ blockquote{margin:28px 0 0;font-size:clamp(30px,4vw,38px);line-height:1.15;trans
 .hero-note{right:max(9%,calc((100% - 1240px)/2 + 70px))}
 @media (min-width:900px){.hero-card-wrap{margin-top:-560px;margin-bottom:200px}}
 @media (min-width:900px) and (max-width:1200px){.hero-img{aspect-ratio:auto;width:50%}}
+.tb-right{display:flex;gap:18px;align-items:center}
+.langs{display:flex;gap:10px}
+.langs a{color:var(--soft);text-decoration:none;opacity:.7}
+.langs a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:3px}
